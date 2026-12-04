@@ -16,5 +16,7 @@ it('creates a mail attachment', function () {
 
     $attachment = $pdf->toMailAttachment();
 
-    expect($attachment)->toBeInstanceOf(Attachment::class);
+    expect($attachment)
+        ->toBeInstanceOf(Attachment::class)
+        ->mime->toBe('application/pdf');
 });

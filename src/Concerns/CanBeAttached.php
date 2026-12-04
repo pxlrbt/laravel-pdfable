@@ -14,6 +14,6 @@ trait CanBeAttached
         return Attachment::fromData(
             fn () => $this->driver()->getData($this),
             $this->displayFilename()
-        );
+        )->withMime('application/pdf');
     }
 }
