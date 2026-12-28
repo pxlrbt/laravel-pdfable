@@ -37,3 +37,16 @@ it('returns default filename when not overridden', function () {
 
     expect($pdf->displayFilename())->toBe('default.pdf');
 });
+
+it('keeps the extension in the download filename', function (?string $filename, string $expected) {
+    $pdf = new class extends Pdfable
+    {
+        public string $view = 'laravel-pdfable::base';
+    };
+
+    expect($pdf->download($filename)->headers->get('Content-Disposition'))
+        ->toBe('attachment; filename='.$expected);
+})->with([
+    'default' => [null, 'default.pdf'],
+    'custom' => ['2026 - Report: Q1/Q2.pdf', '"2026 - Report Q1Q2.pdf"'],
+]);

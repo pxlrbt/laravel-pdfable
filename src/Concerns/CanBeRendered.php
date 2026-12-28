@@ -25,8 +25,8 @@ trait CanBeRendered
     {
         $filename = $filename ?? $this->displayFilename();
 
-        // Remove all characters that are not the separator, letters, numbers, or whitespace
-        $sanitizedFilename = preg_replace('![^'.preg_quote('-').'\pL\pN\s]+!u', '', $filename);
+        // Remove all characters that are not the separator, the extension dot, letters, numbers, or whitespace
+        $sanitizedFilename = preg_replace('![^'.preg_quote('-.').'\pL\pN\s]+!u', '', $filename);
 
         return response()->streamDownload(function () {
             echo $this->driver()->getData($this);
